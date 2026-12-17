@@ -1,0 +1,24 @@
+name: Build App
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Unzip and Setup
+        run: |
+          unzip -o *.zip
+          if [ ! -f package.json ]; then
+            SUBDIR=$(find . -maxdepth 2 -name "package.json" | head -n 1 | xargs dirname)
+            cp -r "$SUBDIR"/* .
+          fi
+          npm install
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Build APK
+        run: eas build -p android --
