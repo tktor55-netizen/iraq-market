@@ -20,28 +20,24 @@ jobs:
             cp -r "$SUBDIR"/* .
           fi
           npm install --legacy-peer-deps
-
-          node -e '
-            const fs = require("fs");
-            const appJson = JSON.parse(fs.readFileSync("app.json", "utf8"));
-            appJson.expo = appJson.expo || {};
-            appJson.expo.android = appJson.expo.android || {};
-            if (!appJson.expo.android.package) {
-              appJson.expo.android.package = "com.iraqmarket.app";
-            }
-            fs.writeFileSync("app.json", JSON.stringify(appJson, null, 2));
-          '
+          if [ ! -f app.json ] && [ ! -f app.config.js ] && [ ! -f app.config.ts ]; then
+            echo '{"expo":{"name":"Iraq Market","slug":"iraq-market","android":{"package":"com.iraqmarket.app"}}}' > app.json
+          fi
           npx expo prebuild --platform android --no-install
           cd android/app
           keytool -genkey -v -keystore release.keystore -alias iraqmarket -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=IraqMarket, OU=Dev, O=IraqMarket, L=Baghdad, S=Baghdad, C=IQ"
           cd ..
-          cat << 'EOF' >> gradle.properties
-          MYAPP_UPLOAD_STORE_FILE=release.keystore
-          MYAPP_UPLOAD_KEY_ALIAS=iraqmarket
-          MYAPP_UPLOAD_STORE_PASSWORD=123456
-          MYAPP_UPLOAD_KEY_PASSWORD=123456
-          EOF
-          sed -i 's/signingConfig signingConfigs.debug/signingConfig signingConfigs.release/g' app/build.gradle || true
+          printf "\nMYAPP_UPLOAD_STORE_FILE=release.keystore\nMYAPP_UPLOAD_KEY_ALIAS=iraqmarket\nMYAPP_UPLOAD_STORE_PASSWORD=123456\nMYAPP_UPLOAD_KEY_PASSWORD=123456\n" >> gradle.properties
+          node -e '
+            const fs = require("fs");
+            let gradle = fs.readFileSync("app/build.gradle", "utf8");
+            if (!gradle.includes("MYAPP_UPLOAD_STORE_FILE")) {
+              const releaseConfig = `release {\n            if (project.hasProperty("MYAPP_UPLOAD_STORE_FILE")) {\n                storeFile file(MYAPP_UPLOAD_STORE_FILE)\n                storePassword MYAPP_UPLOAD_STORE_PASSWORD\n                keyAlias MYAPP_UPLOAD_KEY_ALIAS\n                keyPassword MYAPP_UPLOAD_KEY_PASSWORD\n            }\n        }\n        debug {`;
+              gradle = gradle.replace("debug {", releaseConfig);
+            }
+            gradle = gradle.replace(/signingConfig signingConfigs\.debug/g, "signingConfig signingConfigs.release");
+            fs.writeFileSync("app/build.gradle", gradle);
+          '
           chmod +x gradlew
           ./gradlew bundleRelease
       - name: Upload AAB
