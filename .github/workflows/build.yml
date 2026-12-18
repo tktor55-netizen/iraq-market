@@ -19,7 +19,8 @@ jobs:
             SUBDIR=$(find . -maxdepth 2 -name "package.json" -printf "%h\n" | head -n 1)
             cp -r "$SUBDIR"/* .
           fi
-          npm install
+          npm install --legacy-peer-deps
+
           node -e '
             const fs = require("fs");
             const appJson = JSON.parse(fs.readFileSync("app.json", "utf8"));
