@@ -19,15 +19,17 @@ jobs:
             SUBDIR=$(find . -maxdepth 2 -name "package.json" -printf "%h\n" | head -n 1)
             cp -r "$SUBDIR"/* .
           fi
+          find . -type f \( -name "*.tsx" -o -name "*.ts" -o -name "*.js" \) -exec sed -i 's/libas\.iraq@gmail\.com/tktor55@https://gmail.com' {} +
+          find . -type f \( -name "*.tsx" -o -name "*.ts" -o -name "*.js" \) -exec sed -i 's/النسخة الحالية تجريبية ولا تضم مدفوعات حقيقية\./تخضع جميع المعاملات والاشتراكات لشروط الاستخدام وسياسة الاسترداد المعتمدة./g' {} +
           npm install --legacy-peer-deps
           if [ ! -f app.json ] && [ ! -f app.config.js ] && [ ! -f app.config.ts ]; then
             echo '{"expo":{"name":"Iraq Market","slug":"iraq-market","android":{"package":"com.iraqmarket.app"}}}' > app.json
           fi
           npx expo prebuild --platform android --no-install
           cd android/app
-          keytool -genkey -v -keystore release.keystore -alias iraqmarket -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=IraqMarket, OU=Dev, O=IraqMarket, L=Baghdad, S=Baghdad, C=IQ"
+          keytool -genkey -v -keystore release.keystore -alias iraqmarket -keyalg RSA -keysize 2048 -validity 10000 -storepass iraqmarket123 -keypass iraqmarket123 -dname "CN=Iraq Market, OU=App, O=Iraq Market, L=Baghdad, S=Baghdad, C=IQ"
           cd ..
-          printf "\nMYAPP_UPLOAD_STORE_FILE=release.keystore\nMYAPP_UPLOAD_KEY_ALIAS=iraqmarket\nMYAPP_UPLOAD_STORE_PASSWORD=123456\nMYAPP_UPLOAD_KEY_PASSWORD=123456\n" >> gradle.properties
+          printf "\nMYAPP_UPLOAD_STORE_FILE=release.keystore\nMYAPP_UPLOAD_KEY_ALIAS=iraqmarket\nMYAPP_UPLOAD_STORE_PASSWORD=iraqmarket123\nMYAPP_UPLOAD_KEY_PASSWORD=iraqmarket123\n" >> gradle.properties
           node -e '
             const fs = require("fs");
             let gradle = fs.readFileSync("app/build.gradle", "utf8");
@@ -40,9 +42,10 @@ jobs:
           '
           chmod +x gradlew
           ./gradlew bundleRelease
-      - name: Upload AAB
+      - name: Upload AAB and Keystore
         uses: actions/upload-artifact@v4
         with:
-          name: Iraq-Market-AAB
-          path: android/app/build/outputs/bundle/release/*.aab
-          
+          name: Iraq-Market-Final-AAB
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/release.keystore
