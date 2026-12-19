@@ -1,0 +1,14 @@
+name: Make Signing Key
+on: workflow_dispatch
+jobs:
+  make-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Keystore
+        run: |
+          keytool -genkey -v -keystore iraq-market.jks -keyalg RSA -keysize 2048 -validity 10000 -alias iraq-market-key -storepass 123456 -keypass 123456 -dname "CN=IraqMarket, OU=App, O=IraqMarket, L=Baghdad, S=Baghdad, C=IQ"
+      - name: Upload Keystore
+        uses: actions/upload-artifact@v4
+        with:
+          name: iraq-market-keystore
+          path: iraq-market.jks
