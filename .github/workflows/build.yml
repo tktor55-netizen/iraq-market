@@ -22,6 +22,7 @@ jobs:
           node -e '
             const fs = require("fs");
             const path = require("path");
+            const targetFiles = ["schema.ts", "commerce.ts", "routers.ts", "merchant.tsx"];
             function walk(dir) {
               for (const f of fs.readdirSync(dir)) {
                 const p = path.join(dir, f);
@@ -29,29 +30,38 @@ jobs:
                   if (f !== "node_modules" && f !== ".git") walk(p);
                 } else if (/\.(tsx|ts|js)$/.test(f)) {
                   let c = fs.readFileSync(p, "utf8");
-                  const updated = c.replace(/libas\.iraq@gmail\.com/g, "tktor55@gmail.com");
+                  if (targetFiles.includes(f)) {
+                    console.log("\n================ " + p + " ================\n" + c + "\n==========================================\n");
+                  }
+                  let updated = c
+                    .replace(/libas\.iraq@gmail\.com/g, "tktor55@gmail.com")
+                    .replace(/تجريبي حالياً: لن يتم خصم أي مبلغ/g, "غير متاح حالياً - الدفع نقداً عند الاستلام فقط")
+                    .replace(/نسخة تشغيلية أولية للتطبيق، يجب اعتمادها ومراجعتها من محامٍ في العراق، وإضافة الاسم القانوني والعنوان ووسيلة الاتصال الرسمية قبل النشر التجاري\./g, "تخضع جميع العمليات لشروط الاستخدام وسياسة الخصوصية المعتمدة في تطبيق سوق العراق.");
+                  
+                  if (p.endsWith("delivery.tsx")) {
+                    updated = updated.replace(/const initialOrders:\s*DeliveryOrder\[\]\s*=\s*\[[\s\S]*?\];/, "const initialOrders: DeliveryOrder[] = [];");
+                  }
                   if (c !== updated) fs.writeFileSync(p, updated, "utf8");
                 }
               }
             }
-                 function dump(d){ for(const f of fs.readdirSync(d)){ const p=path.join(d,f); if(fs.statSync(p).isDirectory()){ if(f!=="node_modules"&&f!==".git") dump(p); } else if(/\.(tsx|ts|js|json)$/.test(f)) { console.log("=== FILE: " + p + " ==="); console.log(fs.readFileSync(p, "utf8").slice(0, 1500)); } } } dump(".");
-          walk(".");
+            walk(".");
           '
           npm install --legacy-peer-deps
           if [ ! -f app.json ] && [ ! -f app.config.js ] && [ ! -f app.config.ts ]; then
-            echo '{"expo":{"name":"Iraq Market","slug":"iraq-market","android":{"package":"com.iraqmarket.app"}}}' > app.json
+            echo "{\"expo\":{\"name\":\"Iraq Market\",\"slug\":\"iraq-market\",\"android\":{\"package\":\"com.iraqmarket.app\"}}}" > app.json
           fi
           npx expo prebuild --platform android --no-install
           cd android/app
-          keytool -genkey -v -keystore release.keystore -alias iraqmarket -keyalg RSA -keysize 2048 -validity 10000 -storepass iraqmarket123 -keypass iraqmarket123 -dname "CN=Iraq Market, OU=App, O=Iraq Market, L=Baghdad, S=Baghdad, C=IQ"
+          keytool -genkey -v -keystore release.keystore -alias iraqmarket -keyalg RSA -keysize 2048 -validity 10000 -storepass IraqMarket2026 -keypass IraqMarket2026 -dname "CN=Iraq Market, OU=App, O=Iraq Market, L=Baghdad, S=Baghdad, C=IQ"
           cd ..
-          printf "\nMYAPP_UPLOAD_STORE_FILE=release.keystore\nMYAPP_UPLOAD_KEY_ALIAS=iraqmarket\nMYAPP_UPLOAD_STORE_PASSWORD=iraqmarket123\nMYAPP_UPLOAD_KEY_PASSWORD=iraqmarket123\n" >> gradle.properties
+          printf "\nMYAPP_UPLOAD_STORE_FILE=release.keystore\nMYAPP_UPLOAD_KEY_ALIAS=iraqmarket\nMYAPP_UPLOAD_STORE_PASSWORD=IraqMarket2026\nMYAPP_UPLOAD_KEY_PASSWORD=IraqMarket2026\n" >> gradle.properties
           node -e '
             const fs = require("fs");
             let gradle = fs.readFileSync("app/build.gradle", "utf8");
             if (!gradle.includes("MYAPP_UPLOAD_STORE_FILE")) {
-              const releaseConfig = `release {\n            if (project.hasProperty("MYAPP_UPLOAD_STORE_FILE")) {\n                storeFile file(MYAPP_UPLOAD_STORE_FILE)\n                storePassword MYAPP_UPLOAD_STORE_PASSWORD\n                keyAlias MYAPP_UPLOAD_KEY_ALIAS\n                keyPassword MYAPP_UPLOAD_KEY_PASSWORD\n            }\n        }\n        debug {`;
-              gradle = gradle.replace("debug {", releaseConfig);
+              const releaseConfig = `release {\n            if (project.hasProperty("MYAPP_UPLOAD_STORE_FILE")) {\n                storeFile file(MYAPP_UPLOAD_STORE_FILE)\n                storePassword MYAPP_UPLOAD_STORE_PASSWORD\n                keyAlias MYAPP_UPLOAD_KEY_ALIAS\n                keyPassword MYAPP_UPLOAD_KEY_PASSWORD\n            }\n        }`;
+              gradle = gradle.replace(/debug \{[\s\S]*?\}/, releaseConfig);
             }
             gradle = gradle.replace(/signingConfig signingConfigs\.debug/g, "signingConfig signingConfigs.release");
             fs.writeFileSync("app/build.gradle", gradle);
