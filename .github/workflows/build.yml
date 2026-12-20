@@ -53,6 +53,8 @@ jobs:
           fi
           npx expo prebuild --platform android --no-install
           cd android/app
+                    sed -i '/RECORD_AUDIO/d' src/main/AndroidManifest.xml || true
+          
           keytool -genkey -v -keystore release.keystore -alias iraqmarket -keyalg RSA -keysize 2048 -validity 10000 -storepass IraqMarket2026 -keypass IraqMarket2026 -dname "CN=Iraq Market, OU=App, O=Iraq Market, L=Baghdad, S=Baghdad, C=IQ"
           cd ..
           printf "\nMYAPP_UPLOAD_STORE_FILE=release.keystore\nMYAPP_UPLOAD_KEY_ALIAS=iraqmarket\nMYAPP_UPLOAD_STORE_PASSWORD=IraqMarket2026\nMYAPP_UPLOAD_KEY_PASSWORD=IraqMarket2026\n" >> gradle.properties
