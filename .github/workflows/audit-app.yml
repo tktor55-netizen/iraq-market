@@ -5,13 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip and Inspect
+      - name: Full App Audit
         run: |
           mkdir -p project_src
           unzip -q *.zip -d project_src
-          echo "=== 1. PACKAGE.JSON ==="
-          find project_src -name "package.json" -maxdepth 3 -exec cat {} +
-          echo "=== 2. SUBSCRIPTIONS & PAYMENT FILES ==="
-          grep -rnE "purchase|subscription|billing|stripe|zain|pay|iap|revenuecat|in-app" project_src --include="*.tsx" --include="*.ts" --include="*.js" | head -n 60
-          echo "=== 3. ACCOUNT DELETION & PRIVACY POLICY ==="
-          grep -rnE "deleteAccount|delete-account|privacy|الخصوصية|حذف الحساب|اشتراك" project_src --include="*.tsx" --include="*.ts" --include="*.js" | head -n 60
+          echo "=== 1. APP.JSON ==="
+          find project_src -name "app.json" -maxdepth 3 -exec cat {} +
+          echo "=== 2. PAYMENT & SUBSCRIPTIONS ==="
+          grep -rnE "purchase|subscription|billing|stripe|zain|pay|iap|revenuecat|اشتراك|دفع|باقة" project_src/app project_src/shared 2>/dev/null || true
+          echo "=== 3. ACCOUNT DELETION & PRIVACY ==="
+          grep -rnE "deleteAccount|delete-account|privacy|حذف الحساب|الخصوصية" project_src/app 2>/dev/null || true
+          echo "=== 4. APP SCREENS ==="
+          find project_src/app -maxdepth 3 2>/dev/null || find project_src -maxdepth 3
