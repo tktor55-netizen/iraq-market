@@ -9,11 +9,9 @@ jobs:
         run: |
           mkdir -p project_src
           unzip -q *.zip -d project_src
-          echo "=== 1. APP.JSON ==="
-          find project_src -name "app.json" -maxdepth 3 -exec cat {} +
+          echo "=== 1. CONFIG & PACKAGE ==="
+          cat project_src/workapp/app.json project_src/workapp/app.config.* project_src/workapp/eas.json project_src/workapp/package.json 2>/dev/null || true
           echo "=== 2. PAYMENT & SUBSCRIPTIONS ==="
-          grep -rnE "purchase|subscription|billing|stripe|zain|pay|iap|revenuecat|اشتراك|دفع|باقة" project_src/app project_src/shared 2>/dev/null || true
+          grep -rnE "purchase|subscription|billing|stripe|zain|pay|iap|revenuecat|choosePlan|اشتراك|دفع|باقة" project_src/workapp/app project_src/workapp/schema.ts project_src/workapp/routers.ts project_src/workapp/commerce.ts 2>/dev/null || true
           echo "=== 3. ACCOUNT DELETION & PRIVACY ==="
-          grep -rnE "deleteAccount|delete-account|privacy|حذف الحساب|الخصوصية" project_src/app 2>/dev/null || true
-          echo "=== 4. APP SCREENS ==="
-          find project_src/app -maxdepth 3 2>/dev/null || find project_src -maxdepth 3
+          grep -rnE "deleteAccount|delete-account|privacy|حذف الحساب|الخصوصية" project_src/workapp/app 2>/dev/null || true
