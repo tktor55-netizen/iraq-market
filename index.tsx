@@ -24,7 +24,7 @@ const COLORS = {
   cream: "#F7F3E8",
   card: "#FFFFFF",
   line: "#E5DDCC",
-  coral: "#C99A3D",
+  coral: "#EA580C",
   sand: "#EFE7D5",
   green: "#4F9A78",
 };
