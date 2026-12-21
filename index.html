@@ -69,8 +69,85 @@ body{background:#ececec;display:flex;justify-content:center;color:#1f1f1f}
 <button class="ni"><span style="font-size:20px;position:relative">🛒<span class="bd" id="cc" style="top:-5px;right:-10px">3</span></span>السلة</button>
 <button class="ni"><span style="font-size:20px">♡</span>المفضلة</button>
 <button class="ni"><span style="font-size:20px">🔔</span>الإشعارات</button>
-<button class="ni"><span style="font-size:20px">👤</span>حسابي</button>
+<button class="ni">span style="font-size:20px">👤</span>حسابي</button>
 </nav>
 </div>
+<script>
+(function () {
+  const cards = Array.from(document.querySelectorAll(".cd"));
+  const cats = Array.from(document.querySelectorAll(".ci"));
+  const search = document.querySelector(".sb input");
+  const cartBadge = document.getElementById("cc");
+  const shopBtn = document.querySelector(".bb");
+  const menuBtn = document.querySelectorAll(".hd .ib")[0];
+  const bellBtn = document.querySelectorAll(".hd .ib")[1];
+  const navBtns = Array.from(document.querySelectorAll(".nv .ni"));
+  let cartCount = parseInt(cartBadge ? cartBadge.textContent : "3", 10) || 0;
+  let activeCat = "all";
+  const catMap = ["all", "e", "w", "h", "b", "k"];
+  function applyFilter() {
+    const q = (search ? search.value : "").trim().toLowerCase();
+    cards.forEach((card) => {
+      const c = card.dataset.c || "";
+      const txt = card.textContent.toLowerCase();
+      const okCat = activeCat === "all" || c === activeCat;
+      const okText = !q || txt.includes(q);
+      card.style.display = okCat && okText ? "flex" : "none";
+    });
+     }
+
+    cats.forEach((btn, i) => {
+    btn.onclick = function () {
+      cats.forEach((b) => b.classList.remove("on"));
+      btn.classList.add("on");
+      activeCat = catMap[i] || "all";
+      applyFilter();
+    };
+  });
+  if (search) {
+    search.addEventListener("input", applyFilter);
+                               if (shopBtn) {
+    shopBtn.onclick = function () {
+      const sec = document.querySelector(".pr");
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    };
+  }
+  if (menuBtn) {
+    menuBtn.onclick = function () {
+      alert("الأقسام المتوفرة: كل الأقسام، الإلكترونيات، الملابس، المنزل والمطبخ، الجمال والعناية");
+    };
+  }
+  if (bellBtn) {
+    bellBtn.onclick = function () {
+      alert("لديك 3 إشعارات وعروض خصم جديدة.");
+    };
+  }
+  cards.forEach((card) => {
+    const addBtn = card.querySelector(".ab");
+    if (addBtn) {
+      addBtn.onclick = function () {
+        cartCount += 1;
+        if (cartBadge) cartBadge.textContent = String(cartCount);
+        alert("تمت إضافة المنتج إلى السلة.");
+      };
+    }
+  });
+  navBtns.forEach((btn, i) => {
+    btn.onclick = function () {
+      navBtns.forEach((b) => b.classList.remove("on"));
+      btn.classList.add("on");
+      if (i === 0) window.scrollTo({ top: 0, behavior: "smooth" });
+      if (i === 1) alert("عدد المنتجات في السلة: " + cartCount);
+      if (i === 2) alert("قائمة المفضلة جاهزة.");
+      if (i === 3) alert("لديك 3 إشعارات جديدة.");
+      if (i === 4) alert("صفحة حسابي.");
+    };
+  });
+})();
+</script>
 </body>
 </html>
+
+
+   
+   
