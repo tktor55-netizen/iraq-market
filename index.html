@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سوق العراق</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial,sans-serif}
+body{background:#ececec;display:flex;justify-content:center;color:#1f1f1f}
+.app{width:100%;max-width:430px;min-height:100vh;background:#fffaf5;padding-bottom:82px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
+.ib{position:relative;background:none;border:none;font-size:24px;color:#ff5a00;width:38px;height:38px;cursor:pointer}
+.bd{position:absolute;top:0;right:0;background:#e62117;color:#fff;font-size:11px;font-weight:700;min-width:19px;height:19px;border-radius:99px;display:flex;align-items:center;justify-content:center}
+.br{text-align:center}.br-r{display:flex;align-items:center;justify-content:center;gap:8px}
+.lg{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ff8c2b,#ff5a00);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+.nm{font-size:25px;font-weight:900;color:#2c2420}.nm b{color:#ff5a00}.tg{font-size:11px;font-weight:700;margin-top:2px}
+.sw{padding:6px 14px 12px}.sb{background:#f6e7d8;border-radius:99px;height:46px;padding:0 16px;display:flex;align-items:center;gap:8px}
+.sb input{border:none;background:none;width:100%;font-size:15px;outline:none}
+.bw{padding:0 14px}.bn{border-radius:18px;background:linear-gradient(110deg,#ff9933,#ff5a00 60%,#e64200);color:#fff;padding:22px 18px;display:flex;align-items:center;justify-content:space-between;min-height:148px}
+.bn h2{font-size:23px;line-height:1.25;margin-bottom:12px}.bb{background:#ffd60a;color:#1a1a1a;border:none;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:800;cursor:pointer}
+.dt{display:flex;justify-content:center;gap:6px;margin:10px 0 12px}.dt i{width:7px;height:7px;border-radius:50%;background:#d8d2cc;display:block}.dt .on{background:#ff5a00;width:9px;height:9px}
+.ct{display:grid;grid-template-columns:repeat(6,minmax(62px,1fr));gap:6px;padding:0 10px 14px;overflow-x:auto}
+.ci{background:#f5ebe0;border:1.5px solid transparent;border-radius:14px;padding:8px 3px;text-align:center;font-size:10.5px;font-weight:700;cursor:pointer}
+.ci.on{border-color:#ff5a00;background:#fff2e6}.ci span{display:block;font-size:23px;margin-bottom:3px}
+.tt{display:flex;align-items:center;gap:10px;padding:0 14px 12px;font-size:18px;font-weight:900}
+.tt:before,.tt:after{content:"";flex:1;height:3px;border-radius:4px;background:linear-gradient(90deg,#ff5a00,#ff9d47)}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.cd{background:#fff;border:1px solid #f0e4d8;border-radius:16px;padding:7px;display:flex;flex-direction:column}
+.im{position:relative;height:130px;border-radius:12px;background:#f8f1ea;display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:8px}
+.ds{position:absolute;top:7px;right:7px;background:#e62117;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px}
+.cd h4{font-size:13.5px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:auto}
+.ab{background:linear-gradient(135deg,#ff7b1c,#ff5a00);color:#fff;border:none;border-radius:99px;padding:7px 9px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.pc{text-align:left;line-height:1.2}.pc b{color:#ff5a00;font-size:13px;display:block}.pc s{color:#7a7a7a;font-size:11px}
+.nv{position:fixed;bottom:0;width:100%;max-width:430px;height:68px;background:#fff;border-top:1px solid #f0e4d8;display:grid;grid-template-columns:repeat(5,1fr)}
+.ni{position:relative;background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:#3a3430}
+.ni.on{color:#ff5a00}.ni.on:after{content:"";position:absolute;bottom:0;width:70%;height:3px;background:#ff5a00}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hd">
+<button class="ib">☰</button>
+<div class="br"><div class="br-r"><span class="nm"><b>سوق</b> العراق</span><span class="lg">🛒</span></div><div class="tg">تسوق بذكاء .. في كل مكان</div></div>
+<button class="ib" style="color:#222">🔔<span class="bd">3</span></button>
+</header>
+<div class="sw"><div class="sb"><span style="color:#ff5a00">🔍</span><input type="search" placeholder="ابحث عن منتج..." oninput="var v=this.value.trim();document.querySelectorAll('.cd').forEach(function(c){c.style.display=!v||c.innerText.indexOf(v)>-1?'flex':'none'})"></div></div>
+<div class="bw"><div class="bn"><div><h2>كل ما تحتاجه<br>في مكان واحد</h2><button class="bb" onclick="location.hash='pg'">تسوق الآن ←</button></div><div style="font-size:58px">🛍️</div></div><div class="dt"><i class="on"></i><i></i><i></i></div></div>
+<div class="ct">
+<button class="ci on" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display='flex'})"><span>⊞</span>كل الأقسام</button>
+<button class="ci" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display=c.dataset.c=='e'?'flex':'none'})"><span>📱</span>الإلكترونيات</button>
+<button class="ci" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display=c.dataset.c=='w'?'flex':'none'})"><span>👕</span>الملابس</button>
+<button class="ci" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display=c.dataset.c=='h'?'flex':'none'})"><span>🏠</span>المنزل والمطبخ</button>
+<button class="ci" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display=c.dataset.c=='b'?'flex':'none'})"><span>💄</span>الجمال والعناية</button>
+<button class="ci" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display=c.dataset.c=='k'?'flex':'none'})"><span>🚗</span>السيارات</button>
+</div>
+<h3 class="tt" id="pg">🔥 أحدث العروض والمنتجات</h3>
+<section class="pr">
+<article class="cd" data-c="e"><div class="im"><span class="ds">خصم 30%</span>🎧</div><h4>سماعات بلوتوث أصلية</h4><div class="cb"><button class="ab" onclick="var n=document.getElementById('cc');n.textContent=+n.textContent+1">🛒 أضف للسلة</button><div class="pc"><b>49,000 د.ع</b><s>70,000 د.ع</s></div></div></article>
+<article class="cd" data-c="w"><div class="im"><span class="ds">خصم 25%</span>👔</div><h4>قميص رجالي عصري</h4><div class="cb"><button class="ab" onclick="var n=document.getElementById('cc');n.textContent=+n.textContent+1">🛒 أضف للسلة</button><div class="pc"><b>75,000 د.ع</b><s>100,000 د.ع</s></div></div></article>
+<article class="cd" data-c="h"><div class="im"><span class="ds">خصم 35%</span>🍲</div><h4>طقم قدور جرانيت</h4><div class="cb"><button class="ab" onclick="var n=document.getElementById('cc');n.textContent=+n.textContent+1">🛒 أضف للسلة</button><div class="pc"><b>120,000 د.ع</b><s>185,000 د.ع</s></div></div></article>
+<article class="cd" data-c="w"><div class="im"><span class="ds">خصم 20%</span>👜</div><h4>حقيبة نسائية أنيقة</h4><div class="cb"><button class="ab" onclick="var n=document.getElementById('cc');n.textContent=+n.textContent+1">🛒 أضف للسلة</button><div class="pc"><b>80,000 د.ع</b><s>100,000 د.ع</s></div></div></article>
+</section>
+<nav class="nv">
+<button class="ni on"><span style="font-size:20px">🏠</span>الرئيسية</button>
+<button class="ni"><span style="font-size:20px;position:relative">🛒<span class="bd" id="cc" style="top:-5px;right:-10px">3</span></span>السلة</button>
+<button class="ni"><span style="font-size:20px">♡</span>المفضلة</button>
+<button class="ni"><span style="font-size:20px">🔔</span>الإشعارات</button>
+<button class="ni"><span style="font-size:20px">👤</span>حسابي</button>
+</nav>
+</div>
+</body>
+</html>
