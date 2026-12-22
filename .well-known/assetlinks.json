@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.tktor55_netizen.twa",
+        "sha256_cert_fingerprints": ["2B:01:34:E5:F7:EB:F6:56:70:B1:91:DC:84:25:0C:AD:02:0D:DE:5D:BE:A5:6A:8A:9E:15:3A:19:57:2D:5D:3C"]
+      }
+    }]
