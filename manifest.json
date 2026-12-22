@@ -1,0 +1,11 @@
+{
+  "background_color": "#ff6a00",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "سوق العراق",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "سوق العراق",
+  "start_url": "/",
+  "theme_color": "#ff6a00"
+}
