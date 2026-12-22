@@ -1,159 +1,396 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سوق العراق</title>
-   <link rel="manifest" href="manifest.json">
-   
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial,sans-serif}
-body{background:#ff6a00;display:flex;justify-content:center;color:#1f1f1f}
-.app{width:100%;max-width:100%
-   
-     ;min-height:100vh;background:#ff8c33;padding-bottom:82px}
-.hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
-.ib{position:relative;background:none;border:none;font-size:24px;color:#ff5a00;width:38px;height:38px;cursor:pointer}
-.bd{position:absolute;top:0;right:0;background:#e62117;color:#fff;font-size:11px;font-weight:700;min-width:19px;height:19px;border-radius:99px;display:flex;align-items:center;justify-content:center}
-.br{text-align:center}.br-r{display:flex;align-items:center;justify-content:center;gap:8px}
-.lg{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ff8c2b,#ff5a00);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
-.nm{font-size:25px;font-weight:900;color:#2c2420}.nm b{color:#ff5a00}.tg{font-size:11px;font-weight:700;margin-top:2px}
-.sw{padding:6px 14px 12px}.sb{background:#f6e7d8;border-radius:99px;height:46px;padding:0 16px;display:flex;align-items:center;gap:8px}
-.sb input{border:none;background:none;width:100%;font-size:15px;outline:none}
-.bw{padding:0 14px}.bn{border-radius:18px;background:linear-gradient(110deg,#ff9933,#ff5a00 60%,#e64200);color:#fff;padding:22px 18px;display:flex;align-items:center;justify-content:space-between;min-height:148px}
-.bn h2{font-size:23px;line-height:1.25;margin-bottom:12px}.bb{background:#ffd60a;color:#1a1a1a;border:none;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:800;cursor:pointer}
-.dt{display:flex;justify-content:center;gap:6px;margin:10px 0 12px}.dt i{width:7px;height:7px;border-radius:50%;background:#d8d2cc;display:block}.dt .on{background:#ff5a00;width:9px;height:9px}
-.ct{display:grid;grid-template-columns:repeat(6,minmax(62px,1fr));gap:6px;padding:0 10px 14px;overflow-x:auto}
-.ci{background:#f5ebe0;border:1.5px solid transparent;border-radius:14px;padding:8px 3px;text-align:center;font-size:10.5px;font-weight:700;cursor:pointer}
-.ci.on{border-color:#ff5a00;background:#fff2e6}.ci span{display:block;font-size:23px;margin-bottom:3px}
-.tt{display:flex;align-items:center;gap:10px;padding:0 14px 12px;font-size:18px;font-weight:900}
-.tt:before,.tt:after{content:"";flex:1;height:3px;border-radius:4px;background:linear-gradient(90deg,#ff5a00,#ff9d47)}
-.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
-.cd{background:#fff;border:1px solid #f0e4d8;border-radius:16px;padding:7px;display:flex;flex-direction:column}
-.im{position:relative;height:130px;border-radius:12px;background:#f8f1ea;display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:8px}
-.ds{position:absolute;top:7px;right:7px;background:#e62117;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px}
-.cd h4{font-size:13.5px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cb{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:auto}
-.ab{background:linear-gradient(135deg,#ff7b1c,#ff5a00);color:#fff;border:none;border-radius:99px;padding:7px 9px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
-.pc{text-align:left;line-height:1.2}.pc b{color:#ff5a00;font-size:13px;display:block}.pc s{color:#7a7a7a;font-size:11px}
-.nv{position:fixed;bottom:0;width:100%;max-width:100%
-    ;height:68px;background:#fff;border-top:1px solid #f0e4d8;display:grid;grid-template-columns:repeat(5,1fr)}
-.ni{position:relative;background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:#3a3430}
-.ni.on{color:#ff5a00}.ni.on:after{content:"";position:absolute;bottom:0;width:70%;height:3px;background:#ff5a00}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سوق العراق</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f5f5;
+      color: #1f1f1f;
+      padding-bottom: 82px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .icon-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      font-size: 24px;
+      color: #ff5a00;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .badge {
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      background: #ff5a00;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff8c2b, #ff5a00);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .search-wrap {
+      padding: 10px 16px;
+      background: #ffffff;
+    }
+
+    .search-box {
+      background: #f2f2f2;
+      border-radius: 99px;
+      height: 46px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .hero {
+      margin: 12px 16px;
+      background: linear-gradient(110deg, #ff9933, #ff5a00 60%, #e64200);
+      color: #ffffff;
+      padding: 22px 18px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 12px;
+      opacity: 0.95;
+    }
+
+    .hero-btn {
+      background: #ff6a0a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 99px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(76px, 1fr));
+      gap: 6px;
+      padding: 0 10px 14px;
+      overflow-x: auto;
+    }
+
+    .cat {
+      border-radius: 14px;
+      padding: 8px 3px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .cat span {
+      display: block;
+      font-size: 23px;
+      margin-bottom: 3px;
+    }
+
+    .section {
+      background: #ffffff;
+      margin-top: 8px;
+      padding: 12px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px 12px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .bar {
+      width: 38px;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #ff5a00, #ff9d47);
+      margin-top: 4px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 0 12px;
+    }
+
+    .card {
+      border-radius: 16px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      background: #fbfbfb;
+      border: 1px solid #efefef;
+    }
+
+    .thumb {
+      height: 110px;
+      border-radius: 12px;
+      background: #f8f1ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 13px;
+      font-weight: 900;
+      color: #a62117;
+    }
+
+    .buy-btn {
+      background: #ff5a00;
+      color: #ffffff;
+      border: none;
+      border-radius: 99px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: #ffffff;
+      border-top: 1px solid #f0e8e8;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 30;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #3a3434;
+      padding: 9px 0;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .nav-item.active {
+      color: #ff5a00;
+    }
+
+    .nav-item.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 70%;
+      height: 3px;
+      background: #ff5a00;
+    }
+  </style>
 </head>
 <body>
-<div class="app">
-<header class="hd">
-<button class="ib">☰</button>
-<div class="br"><div class="br-r"><span class="nm"><b>سوق</b> العراق</span><span class="lg">🛒</span></div><div class="tg">تسوق بذكاء .. في كل مكان</div></div>
-<button class="ib" style="color:#222">🔔<span class="bd">3</span></button>
-</header>
-<div class="sw"><div class="sb"><span style="color:#ff5a00">🔍</span><input type="search" placeholder="ابحث عن منتج..." oninput="var v=this.value.trim();document.querySelectorAll('.cd').forEach(function(c){c.style.display=!v||c.innerText.indexOf(v)>-1?'flex':'none'})"></div></div>
-<div class="bw"><div class="bn"><div><h2>كل ما تحتاجه<br>في مكان واحد</h2><button class="bb" onclick="location.hash='pg'">تسوق الآن ←</button></div><div style="font-size:58px">🛍️</div></div><div class="dt"><i class="on"></i><i></i><i></i></div></div>
-<div class="ct">
-<button class="ci on" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display='flex'})"><span>⊞</span>كل الأقسام</button>
-<button class="ci" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display=c.dataset.c=='e'?'flex':'none'})"><span>📱</span>الإلكترونيات</button>
-<button class="ci" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display=c.dataset.c=='w'?'flex':'none'})"><span>👕</span>الملابس</button>
-<button class="ci" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display=c.dataset.c=='h'?'flex':'none'})"><span>🏠</span>المنزل والمطبخ</button>
-<button class="ci" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display=c.dataset.c=='b'?'flex':'none'})"><span>💄</span>الجمال والعناية</button>
-<button class="ci" onclick="document.querySelectorAll('.cd').forEach(function(c){c.style.display=c.dataset.c=='k'?'flex':'none'})"><span>🚗</span>السيارات</button>
-</div>
-<h3 class="tt" id="pg">🔥 أحدث العروض والمنتجات</h3>
-<section class="pr">
-<article class="cd" data-c="e"><div class="im"><span class="ds">خصم 30%</span>🎧</div><h4>سماعات بلوتوث أصلية</h4><div class="cb"><button class="ab" onclick="var n=document.getElementById('cc');n.textContent=+n.textContent+1">🛒 أضف للسلة</button><div class="pc"><b>49,000 د.ع</b><s>70,000 د.ع</s></div></div></article>
-<article class="cd" data-c="w"><div class="im"><span class="ds">خصم 25%</span>👔</div><h4>قميص رجالي عصري</h4><div class="cb"><button class="ab" onclick="var n=document.getElementById('cc');n.textContent=+n.textContent+1">🛒 أضف للسلة</button><div class="pc"><b>75,000 د.ع</b><s>100,000 د.ع</s></div></div></article>
-<article class="cd" data-c="h"><div class="im"><span class="ds">خصم 35%</span>🍲</div><h4>طقم قدور جرانيت</h4><div class="cb"><button class="ab" onclick="var n=document.getElementById('cc');n.textContent=+n.textContent+1">🛒 أضف للسلة</button><div class="pc"><b>120,000 د.ع</b><s>185,000 د.ع</s></div></div></article>
-<article class="cd" data-c="w"><div class="im"><span class="ds">خصم 20%</span>👜</div><h4>حقيبة نسائية أنيقة</h4><div class="cb"><button class="ab" onclick="var n=document.getElementById('cc');n.textContent=+n.textContent+1">🛒 أضف للسلة</button><div class="pc"><b>80,000 د.ع</b><s>100,000 د.ع</s></div></div></article>
-</section>
-<nav class="nv">
-<button class="ni on"><span style="font-size:20px">🏠</span>الرئيسية</button>
-<button class="ni"><span style="font-size:20px;position:relative">🛒<span class="bd" id="cc" style="top:-5px;right:-10px">3</span></span>السلة</button>
-<button class="ni"><span style="font-size:20px">♡</span>المفضلة</button>
-<button class="ni"><span style="font-size:20px">🔔</span>الإشعارات</button>
-<button class="ni"><span style="font-size:20px">👤</span>حسابي</button>
-</nav>
-</div>
-<script>
-(function () {
-  const cards = Array.from(document.querySelectorAll(".cd"));
-  const cats = Array.from(document.querySelectorAll(".ci"));
-  const search = document.querySelector(".sb input");
-  const cartBadge = document.getElementById("cc");
-  const shopBtn = document.querySelector(".bb");
-  const menuBtn = document.querySelectorAll(".hd .ib")[0];
-  const bellBtn = document.querySelectorAll(".hd .ib")[1];
-  const navBtns = Array.from(document.querySelectorAll(".nv .ni"));
-  let cartCount = parseInt(cartBadge ? cartBadge.textContent : "3", 10) || 0;
-  let activeCat = "all";
-  const catMap = ["all", "e", "w", "h", "b", "k"];
-  function applyFilter() {
-    const q = (search ? search.value : "").trim().toLowerCase();
-    cards.forEach((card) => {
-      const c = card.dataset.c || "";
-      const txt = card.textContent.toLowerCase();
-      const okCat = activeCat === "all" || c === activeCat;
-      const okText = !q || txt.includes(q);
-      card.style.display = okCat && okText ? "flex" : "none";
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" type="button" aria-label="القائمة الجانبية">☰</button>
+
+    <div class="brand">
+      <div class="logo">س</div>
+      <span>سوق العراق</span>
+    </div>
+
+    <button id="bellBtn" class="icon-btn" type="button" aria-label="الإشعارات">
+      🔔
+      <span id="bellCount" class="badge">2</span>
+    </button>
+  </header>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <span>🔍</span>
+      <input id="searchInput" type="search" placeholder="ابحث في سوق العراق...">
+    </div>
+  </div>
+
+  <section class="hero">
+    <div>
+      <h2>عروض اليوم في العراق</h2>
+      <p>توصيل سريع لجميع المحافظات</p>
+    </div>
+    <button id="heroBtn" class="hero-btn" type="button">تصفح</button>
+  </section>
+
+  <div class="cats">
+    <div class="cat"><span>📱</span>هواتف</div>
+    <div class="cat"><span>👕</span>ملابس</div>
+    <div class="cat"><span>🏠</span>منزل</div>
+    <div class="cat"><span>🎧</span>إلكترونيات</div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div>الأكثر مبيعاً</div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="products">
+      <article class="card">
+        <div class="thumb">🎧</div>
+        <div class="title">سماعة لاسلكية</div>
+        <div class="price-row">
+          <span class="price">25,000 د.ع</span>
+          <button class="buy-btn" type="button">أضف للسلة</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">⌚</div>
+        <div class="title">ساعة ذكية</div>
+        <div class="price-row">
+          <span class="price">40,000 د.ع</span>
+          <button class="buy-btn" type="button">أضف للسلة</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" type="button"><span>🏠</span>الرئيسية</button>
+    <button class="nav-item" type="button"><span>📂</span>الأقسام</button>
+    <button class="nav-item" type="button"><span>➕</span>أضف إعلان</button>
+    <button class="nav-item" type="button"><span>🛒</span>السلة</button>
+    <button class="nav-item" type="button"><span>👤</span>حسابي</button>
+  </nav>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const bellBtn = document.getElementById("bellBtn");
+    const bellCount = document.getElementById("bellCount");
+    const heroBtn = document.getElementById("heroBtn");
+
+    menuBtn.addEventListener("click", function () {
+      alert("القائمة الجانبية");
     });
-     }
 
-    cats.forEach((btn, i) => {
-    btn.onclick = function () {
-      cats.forEach((b) => b.classList.remove("on"));
-      btn.classList.add("on");
-      activeCat = catMap[i] || "all";
-      applyFilter();
-    };
-  });
-  if (search) {
-    search.addEventListener("input", applyFilter);
-                  }
-         
-   if (shopBtn) {
-    shopBtn.onclick = function () {
-      const sec = document.querySelector(".pr");
-      if (sec) sec.scrollIntoView({ behavior: "smooth" });
-    };
-  }
-  if (menuBtn) {
-    menuBtn.onclick = function () {
-      
-    };
-  }
-  if (bellBtn) {
-    bellBtn.onclick = function () {
-      
-    };
-  }
-  cards.forEach((card) => {
-    const addBtn = card.querySelector(".ab");
-    if (addBtn) {
-      addBtn.onclick = function () {
-        cartCount += 1;
-        if (cartBadge) cartBadge.textContent = String(cartCount);
-        
-      };
-    }
-  });
-  navBtns.forEach((btn, i) => {
-    btn.onclick = function () {
-      navBtns.forEach((b) => b.classList.remove("on"));
-      btn.classList.add("on");
-      if (i === 0) window.scrollTo({ top: 0, behavior: "smooth" });
-      
-   
-      
-      
-    };
-  });
-})();
-</script>
-<script>document.addEventListener('click',function(e){if(!e.target.closest('button')?.textContent.includes('حسابي'))return;let m=document.getElementById('sq');if(!m){m=document.createElement('div');m.id='sq';m.style.cssText='position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:9999;direction:rtl';m.innerHTML='<div style="background:#fff;width:85%;padding:18px;border-radius:14px"><b style="color:#ff6a00">تسجيل الدخول</b><input id="sp" type="tel" placeholder="رقم الهاتف" style="width:100%;padding:10px;margin:10px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"><button onclick="localStorage.setItem(\'souq_user_phone\',sp.value);sm.textContent=\'تم الحفظ: \'+sp.value" style="width:100%;padding:10px;background:#ff6a00;color:#fff;border:0;border-radius:8px">دخول</button><button onclick="sq.style.display=\'none\'" style="width:100%;padding:8px;margin-top:6px;background:#eee;border:0;border-radius:8px">إغلاق</button><div id="sm" style="margin-top:8px;color:green"></div></div>';document.body.appendChild(m)}m.style.display='flex'});</script>
+    bellBtn.addEventListener("click", function () {
+      bellCount.textContent = "0";
+      alert("لا توجد إشعارات جديدة");
+    });
 
-   
+    heroBtn.addEventListener("click", function () {
+      document.querySelector(".section").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.querySelectorAll(".buy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        alert("تمت الإضافة إلى السلة");
+      });
+    });
+  </script>
+</body>
 </html>
-
-
-   
-   
