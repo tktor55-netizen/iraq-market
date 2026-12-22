@@ -149,7 +149,8 @@ body{background:#ff6a00;display:flex;justify-content:center;color:#1f1f1f}
   });
 })();
 </script>
-<script>document.addEventListener('click',function(e){if(!e.target.closest('button')?.textContent.includes('حسابي'))return;const p=prompt('اكتب رقم هاتفك لتسجيل الدخول:');if(p){localStorage.setItem('souq_user_phone',p);alert('تم تسجيل الدخول: '+p);}});</script>
+<script>document.addEventListener('click',function(e){if(!e.target.closest('button')?.textContent.includes('حسابي'))return;let m=document.getElementById('sq');if(!m){m=document.createElement('div');m.id='sq';m.style.cssText='position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:9999;direction:rtl';m.innerHTML='<div style="background:#fff;width:85%;padding:18px;border-radius:14px"><b style="color:#ff6a00">تسجيل الدخول</b><input id="sp" type="tel" placeholder="رقم الهاتف" style="width:100%;padding:10px;margin:10px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"><button onclick="localStorage.setItem(\'souq_user_phone\',sp.value);sm.textContent=\'تم الحفظ: \'+sp.value" style="width:100%;padding:10px;background:#ff6a00;color:#fff;border:0;border-radius:8px">دخول</button><button onclick="sq.style.display=\'none\'" style="width:100%;padding:8px;margin-top:6px;background:#eee;border:0;border-radius:8px">إغلاق</button><div id="sm" style="margin-top:8px;color:green"></div></div>';document.body.appendChild(m)}m.style.display='flex'});</script>
+
    
 </html>
 
