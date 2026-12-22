@@ -149,7 +149,8 @@ body{background:#ff6a00;display:flex;justify-content:center;color:#1f1f1f}
   });
 })();
 </script>
-</body>
+<script>document.addEventListener('click',function(e){if(!e.target.closest('button')?.textContent.includes('حسابي'))return;const p=prompt('اكتب رقم هاتفك لتسجيل الدخول:');if(p){localStorage.setItem('souq_user_phone',p);alert('تم تسجيل الدخول: '+p);}});</script>
+   
 </html>
 
 
