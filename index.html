@@ -118,12 +118,12 @@ body{background:#ff6a00;display:flex;justify-content:center;color:#1f1f1f}
   }
   if (menuBtn) {
     menuBtn.onclick = function () {
-      alert("الأقسام المتوفرة: كل الأقسام، الإلكترونيات، الملابس، المنزل والمطبخ، الجمال والعناية");
+      
     };
   }
   if (bellBtn) {
     bellBtn.onclick = function () {
-      alert("لديك 3 إشعارات وعروض خصم جديدة.");
+      
     };
   }
   cards.forEach((card) => {
@@ -132,7 +132,7 @@ body{background:#ff6a00;display:flex;justify-content:center;color:#1f1f1f}
       addBtn.onclick = function () {
         cartCount += 1;
         if (cartBadge) cartBadge.textContent = String(cartCount);
-        alert("تمت إضافة المنتج إلى السلة.");
+        
       };
     }
   });
@@ -141,10 +141,10 @@ body{background:#ff6a00;display:flex;justify-content:center;color:#1f1f1f}
       navBtns.forEach((b) => b.classList.remove("on"));
       btn.classList.add("on");
       if (i === 0) window.scrollTo({ top: 0, behavior: "smooth" });
-      if (i === 1) alert("عدد المنتجات في السلة: " + cartCount);
+      
    
-      if (i === 3) alert("لديك 3 إشعارات جديدة.");
-      if (i === 4) alert("صفحة حسابي.");
+      
+      
     };
   });
 })();
