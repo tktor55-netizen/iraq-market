@@ -57,7 +57,7 @@ jobs:
           if [ ! -f app.json ] && [ ! -f app.config.js ] && [ ! -f app.config.ts ]; then
             echo '{"expo":{"name":"Iraq Market","slug":"iraq-market","android":{"package":"com.iraqmarket.app"}}}' > app.json
           fi
-          npx expo prebuild --platform android --no-install
+          npx expo prebuild --platform android --no-install && npx expo export:embed --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res
           cd android/app
           sed -i '/RECORD_AUDIO/d' src/main/AndroidManifest.xml || true
           if [ ! -f release.keystore ]; then
