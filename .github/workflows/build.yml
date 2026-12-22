@@ -1,4 +1,4 @@
-name: Build AAB
+name: Build APK and AAB
 on: [workflow_dispatch]
 jobs:
   build:
@@ -12,17 +12,24 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Prepare and Build Signed AAB
+      - name: Prepare and Build Signed APK and AAB
+        env:
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS || 'IraqMarket2026' }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'iraqmarket' }}
         run: |
+          set -e
           unzip -o *.zip || true
           if [ ! -f package.json ]; then
             SUBDIR=$(find . -maxdepth 2 -name "package.json" -printf "%h\n" | head -n 1)
-            cp -r "$SUBDIR"/* .
+            if [ -n "$SUBDIR" ]; then
+              cp -r "$SUBDIR"/* .
+            fi
           fi
+          test -f package.json || { echo "ERROR: package.json not found"; exit 1; }
           node -e '
             const fs = require("fs");
             const path = require("path");
-            const targetFiles = ["schema.ts", "commerce.ts", "routers.ts", "merchant.tsx"];
+            const targetFiles = ["schema.ts", "commerce.ts", "routers.ts", "merchant.tsx", "delivery.tsx"];
             function walk(dir) {
               for (const f of fs.readdirSync(dir)) {
                 const p = path.join(dir, f);
@@ -30,14 +37,13 @@ jobs:
                   if (f !== "node_modules" && f !== ".git") walk(p);
                 } else if (/\.(tsx|ts|js)$/.test(f)) {
                   let c = fs.readFileSync(p, "utf8");
-                  if (targetFiles.includes(f)) {
+                  if (targetFiles.includes(f) || /login|auth|subscription/i.test(f)) {
                     console.log("\n================ " + p + " ================\n" + c + "\n==========================================\n");
                   }
                   let updated = c
                     .replace(/libas\.iraq@gmail\.com/g, "tktor55@gmail.com")
                     .replace(/تجريبي حالياً: لن يتم خصم أي مبلغ/g, "غير متاح حالياً - الدفع نقداً عند الاستلام فقط")
                     .replace(/نسخة تشغيلية أولية للتطبيق، يجب اعتمادها ومراجعتها من محامٍ في العراق، وإضافة الاسم القانوني والعنوان ووسيلة الاتصال الرسمية قبل النشر التجاري\./g, "تخضع جميع العمليات لشروط الاستخدام وسياسة الخصوصية المعتمدة في تطبيق سوق العراق.");
-                  
                   if (p.endsWith("delivery.tsx")) {
                     updated = updated.replace(/const initialOrders:\s*DeliveryOrder\[\]\s*=\s*\[[\s\S]*?\];/, "const initialOrders: DeliveryOrder[] = [];");
                   }
@@ -49,31 +55,39 @@ jobs:
           '
           npm install --legacy-peer-deps
           if [ ! -f app.json ] && [ ! -f app.config.js ] && [ ! -f app.config.ts ]; then
-            echo "{\"expo\":{\"name\":\"Iraq Market\",\"slug\":\"iraq-market\",\"android\":{\"package\":\"com.iraqmarket.app\"}}}" > app.json
+            echo '{"expo":{"name":"Iraq Market","slug":"iraq-market","android":{"package":"com.iraqmarket.app"}}}' > app.json
           fi
           npx expo prebuild --platform android --no-install
           cd android/app
-                    sed -i '/RECORD_AUDIO/d' src/main/AndroidManifest.xml || true
-          
-          keytool -genkey -v -keystore release.keystore -alias iraqmarket -keyalg RSA -keysize 2048 -validity 10000 -storepass IraqMarket2026 -keypass IraqMarket2026 -dname "CN=Iraq Market, OU=App, O=Iraq Market, L=Baghdad, S=Baghdad, C=IQ"
+          sed -i '/RECORD_AUDIO/d' src/main/AndroidManifest.xml || true
+          if [ ! -f release.keystore ]; then
+            keytool -genkey -v -keystore release.keystore -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -storepass "$KEYSTORE_PASS" -keypass "$KEYSTORE_PASS" -dname "CN=Iraq Market, OU=App, O=Iraq Market, L=Baghdad, S=Baghdad, C=IQ"
+          fi
           cd ..
-          printf "\nMYAPP_UPLOAD_STORE_FILE=release.keystore\nMYAPP_UPLOAD_KEY_ALIAS=iraqmarket\nMYAPP_UPLOAD_STORE_PASSWORD=IraqMarket2026\nMYAPP_UPLOAD_KEY_PASSWORD=IraqMarket2026\n" >> gradle.properties
+          printf "\nMYAPP_UPLOAD_STORE_FILE=release.keystore\nMYAPP_UPLOAD_KEY_ALIAS=%s\nMYAPP_UPLOAD_STORE_PASSWORD=%s\nMYAPP_UPLOAD_KEY_PASSWORD=%s\n" "$KEY_ALIAS" "$KEYSTORE_PASS" "$KEYSTORE_PASS" >> gradle.properties
           node -e '
             const fs = require("fs");
+            let rootGradle = fs.readFileSync("build.gradle", "utf8");
+            if (/targetSdkVersion\s*=\s*\d+/.test(rootGradle)) {
+              rootGradle = rootGradle.replace(/targetSdkVersion\s*=\s*\d+/, "targetSdkVersion = 36");
+              fs.writeFileSync("build.gradle", rootGradle);
+            }
             let gradle = fs.readFileSync("app/build.gradle", "utf8");
+            gradle = gradle.replace(/targetSdkVersion\s+\d+/g, "targetSdkVersion 36");
             if (!gradle.includes("MYAPP_UPLOAD_STORE_FILE")) {
-              const releaseConfig = `release {\n            if (project.hasProperty("MYAPP_UPLOAD_STORE_FILE")) {\n                storeFile file(MYAPP_UPLOAD_STORE_FILE)\n                storePassword MYAPP_UPLOAD_STORE_PASSWORD\n                keyAlias MYAPP_UPLOAD_KEY_ALIAS\n                keyPassword MYAPP_UPLOAD_KEY_PASSWORD\n            }\n        }`;
-              gradle = gradle.replace(/debug \{[\s\S]*?\}/, releaseConfig);
+              const releaseBlock = `release {\n            if (project.hasProperty("MYAPP_UPLOAD_STORE_FILE")) {\n                storeFile file(MYAPP_UPLOAD_STORE_FILE)\n                storePassword MYAPP_UPLOAD_STORE_PASSWORD\n                keyAlias MYAPP_UPLOAD_KEY_ALIAS\n                keyPassword MYAPP_UPLOAD_KEY_PASSWORD\n            }\n        }`;
+              gradle = gradle.replace(/signingConfigs\s*\{/, "signingConfigs {\n        " + releaseBlock);
             }
             gradle = gradle.replace(/signingConfig signingConfigs\.debug/g, "signingConfig signingConfigs.release");
             fs.writeFileSync("app/build.gradle", gradle);
           '
           chmod +x gradlew
-          ./gradlew bundleRelease
-      - name: Upload AAB and Keystore
+          ./gradlew assembleRelease bundleRelease
+      - name: Upload APK, AAB and Keystore
         uses: actions/upload-artifact@v4
         with:
-          name: Iraq-Market-Final-AAB
+          name: Iraq-Market-APK-and-AAB
           path: |
+            android/app/build/outputs/apk/release/*.apk
             android/app/build/outputs/bundle/release/*.aab
             android/app/release.keystore
